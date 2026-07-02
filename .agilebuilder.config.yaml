@@ -1,0 +1,12 @@
+version: '1.0'
+name: template-hooks-verbose
+variables:
+  enabled: true
+  delimiter: "%"
+  filePatterns:
+    mode: all
+hooks:
+  after_write:
+    scriptType: shell
+    script: "for i in $(seq 1 10000); do echo line $i; done"
+    errorHandling: warn
